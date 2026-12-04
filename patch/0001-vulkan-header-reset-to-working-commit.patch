@@ -1,0 +1,24 @@
+From a1c9ecaaec127cb3c98ba4fe1c297db90bfb6b47 Mon Sep 17 00:00:00 2001
+From: zhongfly <11155705+zhongfly@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 20:37:18 +0800
+Subject: [PATCH] vulkan-header: reset to working commit
+
+---
+ packages/vulkan-header.cmake | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/packages/vulkan-header.cmake b/packages/vulkan-header.cmake
+index fcd9e82..624cf36 100644
+--- a/packages/vulkan-header.cmake
++++ b/packages/vulkan-header.cmake
+@@ -5,6 +5,7 @@ ExternalProject_Add(vulkan-header
+     UPDATE_COMMAND ""
+     GIT_REMOTE_NAME origin
+     GIT_TAG main
++    GIT_RESET d277a0a3cda9c682708c93279f0c72cd6b0ae3f3
+     CONFIGURE_COMMAND ${EXEC} CONF=1 cmake -H<SOURCE_DIR> -B<BINARY_DIR>
+         -G Ninja
+         -DCMAKE_BUILD_TYPE=Release
+-- 
+2.56.1.windows.1
+
