@@ -1,0 +1,29 @@
+From 63aa3ee95601f83b822918775e6e06bf35c79cb1 Mon Sep 17 00:00:00 2001
+From: zhongfly <11155705+zhongfly@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 21:55:39 +0800
+Subject: [PATCH] libzvbi: disable parallel build
+
+Avoid race condition on xbmfont-tmp when generating ccfont2.xbm and
+wstfont2.xbm concurrently ("Text file busy").
+---
+ packages/libzvbi.cmake | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/packages/libzvbi.cmake b/packages/libzvbi.cmake
+index 12f6167..d5cea00 100644
+--- a/packages/libzvbi.cmake
++++ b/packages/libzvbi.cmake
+@@ -22,8 +22,8 @@ ExternalProject_Add(libzvbi
+         --disable-proxy
+         --disable-examples
+         --disable-tests
+-    BUILD_COMMAND ${MAKE}
+-    INSTALL_COMMAND ${MAKE} install
++    BUILD_COMMAND ${EXEC} make -j1
++    INSTALL_COMMAND ${EXEC} make -j1 install
+     BUILD_IN_SOURCE 1
+     LOG_DOWNLOAD 1 LOG_UPDATE 1 LOG_CONFIGURE 1 LOG_BUILD 1 LOG_INSTALL 1
+ )
+-- 
+2.54.0.windows.1
+
